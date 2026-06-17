@@ -11,7 +11,6 @@ V-Eligible is a premium, high-fidelity single-page web utility built for student
 ## 💡 Developer Info
 *   **Name:** Srilaya M
 *   **Email:** srilaya18@gmail.com
-*   **Purpose:** Built for **Digital Heroes** Trial (Custom Software Developer task) | [digitalheroesco.com](https://digitalheroesco.com)
 
 ---
 
