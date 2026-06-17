@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="VIT Student CGPA and Placement Eligibility Calculator. Easily calculate SGPAs, CGPA, target grades, and instantly check recruitment tier eligibility.">
+    <title>V-Eligible | VIT CGPA & Placement Eligibility Calculator</title>
+    <!-- Google Fonts: Outfit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Stars background effect -->
+    <div class="stars-bg"></div>
+
+    <!-- Main Container -->
+    <div class="app-container">
+        
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                <div>
+                    <h1>V-Eligible</h1>
+                    <p class="subtitle">VIT CGPA & Placement Eligibility Calculator</p>
+                </div>
+            </div>
+            
+            <!-- Creator Info -->
+            <div class="creator-badge" id="creatorBadge">
+                <i class="fa-solid fa-user-ninja"></i>
+                <div class="creator-details">
+                    <span class="creator-name">Srilaya M</span>
+                    <span class="creator-email">srilaya18@gmail.com</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dynamic Announcement Banner -->
+        <div class="announcement-banner">
+            <i class="fa-solid fa-bullhorn animated-icon"></i>
+            <span>VIT Placement Policy Note: Marquee offers (CTC >= 20 LPA) restrict further recruitment options. Super Dream threshold is 10 LPA. Keep your CGPA above 8.5 to be safe!</span>
+        </div>
+
+        <!-- Main Workspace Grid -->
+        <main class="workspace-grid">
+            
+            <!-- LEFT COLUMN: CGPA Calculator & Planner -->
+            <section class="left-column">
+                
+                <!-- Calculation Mode Selector -->
+                <div class="glass-card mode-card">
+                    <h2><i class="fa-solid fa-calculator"></i> CGPA Input Mode</h2>
+                    <div class="toggle-container">
+                        <button type="button" class="btn-toggle active" id="btnDetailedMode" onclick="setCalculationMode('detailed')">
+                            <i class="fa-solid fa-list-check"></i> Detailed Semesters
+                        </button>
+                        <button type="button" class="btn-toggle" id="btnQuickMode" onclick="setCalculationMode('quick')">
+                            <i class="fa-solid fa-bolt"></i> Quick CGPA Entry
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Detailed Semesters Workspace -->
+                <div id="detailedCalculations" class="calc-section">
+                    <div class="action-header">
+                        <h3>Detailed Semester Records</h3>
+                        <button type="button" class="btn btn-primary btn-sm" id="btnAddSemester" onclick="addNewSemester()">
+                            <i class="fa-solid fa-plus"></i> Add Semester
+                        </button>
+                    </div>
+                    
+                    <!-- Semesters Container -->
+                    <div id="semestersContainer" class="semesters-list">
+                        <!-- Semesters will be injected here dynamically -->
+                    </div>
+                </div>
+
+                <!-- Quick Entry Panel -->
+                <div id="quickEntryPanel" class="calc-section hidden">
+                    <div class="glass-card quick-card">
+                        <h3>Quick Summary</h3>
+                        <p class="card-desc">Enter your current metrics directly if you don't want to list every course.</p>
+                        <div class="input-grid-2">
+                            <div class="input-group">
+                                <label for="quickCurrentCGPA">Current CGPA</label>
+                                <input type="number" id="quickCurrentCGPA" step="0.01" min="0" max="10" placeholder="e.g., 8.65" oninput="updateQuickCGPA()">
+                            </div>
+                            <div class="input-group">
+                                <label for="quickTotalCredits">Total Credits Earned</label>
+                                <input type="number" id="quickTotalCredits" min="0" max="250" placeholder="e.g., 85" oninput="updateQuickCGPA()">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Target CGPA Planner -->
+                <div class="glass-card planner-card">
+                    <div class="card-header">
+                        <h2><i class="fa-solid fa-bullseye"></i> Target CGPA Planner</h2>
+                        <span class="badge badge-accent">Goal Tracker</span>
+                    </div>
+                    <p class="card-desc">Determine the average SGPA you must achieve in upcoming semesters to reach your dream CGPA.</p>
+                    
+                    <div class="planner-form">
+                        <div class="input-grid-2">
+                            <div class="input-group">
+                                <label for="planTargetCGPA">Target CGPA Goal</label>
+                                <input type="number" id="planTargetCGPA" step="0.01" min="0" max="10" placeholder="e.g., 9.00">
+                            </div>
+                            <div class="input-group">
+                                <label for="planFutureCredits">Credits Remaining</label>
+                                <input type="number" id="planFutureCredits" min="1" max="150" placeholder="e.g., 40">
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-secondary btn-full" id="btnCalculateTarget" onclick="calculateTargetPlan()">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> Project Target
+                        </button>
+                    </div>
+
+                    <!-- Projection Results -->
+                    <div id="targetResults" class="target-results-box hidden">
+                        <!-- Result text will be injected here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- RIGHT COLUMN: Eligibility Dashboard & Companies -->
+            <section class="right-column">
+                
+                <!-- CGPA & Backlogs Core Summary Dashboard -->
+                <div class="glass-card dashboard-card">
+                    <h2><i class="fa-solid fa-gauge-high"></i> Core Academic Standing</h2>
+                    <div class="stats-overview">
+                        <div class="stat-box">
+                            <span class="stat-label">Calculated CGPA</span>
+                            <span class="stat-val text-primary" id="dashboardCGPA">0.00</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">Total Credits</span>
+                            <span class="stat-val text-accent" id="dashboardCredits">0</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">Active Backlogs</span>
+                            <span class="stat-val text-error" id="dashboardBacklogs">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Placement Checker Inputs -->
+                <div class="glass-card placement-inputs-card">
+                    <h2><i class="fa-solid fa-user-gear"></i> Placement Profile Details</h2>
+                    <div class="input-grid-3">
+                        <div class="input-group">
+                            <label for="profileBranch">Department / Branch</label>
+                            <select id="profileBranch" onchange="runPlacementAssessment()">
+                                <option value="CSE">CSE / IT (Computer Science / IT)</option>
+                                <option value="ECE">ECE (Electronics & Comm.)</option>
+                                <option value="EEE">EEE (Electrical & Electronics)</option>
+                                <option value="MECH">MECH (Mechanical)</option>
+                                <option value="CIVIL">CIVIL (Civil)</option>
+                                <option value="BIO">BIO / CHE (BioTech / Chemical)</option>
+                                <option value="OTHER">Other / Non-Engineering</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="profile10th">10th Class Percentage</label>
+                            <input type="number" id="profile10th" min="0" max="100" placeholder="e.g., 92" oninput="runPlacementAssessment()">
+                        </div>
+                        <div class="input-group">
+                            <label for="profile12th">12th / Diploma %</label>
+                            <input type="number" id="profile12th" min="0" max="100" placeholder="e.g., 88" oninput="runPlacementAssessment()">
+                        </div>
+                    </div>
+                    <div class="input-grid-2">
+                        <div class="input-group">
+                            <label for="profileActiveBacklogs">Active Backlogs (Arrears)</label>
+                            <input type="number" id="profileActiveBacklogs" min="0" value="0" placeholder="0" oninput="runPlacementAssessment()">
+                        </div>
+                        <div class="input-group">
+                            <label for="profileHistoryBacklogs">History of Backlogs (Total)</label>
+                            <input type="number" id="profileHistoryBacklogs" min="0" value="0" placeholder="0" oninput="runPlacementAssessment()">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Eligibility Tier Gauges -->
+                <div class="glass-card eligibility-tiers-card">
+                    <h2><i class="fa-solid fa-shield-halved"></i> VIT Placement Tier Eligibility</h2>
+                    
+                    <div class="tier-meters-list">
+                        
+                        <!-- Marquee -->
+                        <div class="tier-item" id="tierMarquee">
+                            <div class="tier-meta">
+                                <span class="tier-title"><i class="fa-solid fa-crown text-marquee"></i> Marquee Offers <span class="tier-salary">(CTC > 20 LPA)</span></span>
+                                <span class="tier-status badge" id="statusMarquee">Ineligible</span>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar bg-marquee" style="width: 0%;" id="progressMarquee"></div>
+                            </div>
+                            <p class="tier-req-desc" id="descMarquee">Requires CGPA &ge; 8.50, 0 Active Backlogs, CSE/ECE/EEE (primarily)</p>
+                        </div>
+
+                        <!-- Super Dream -->
+                        <div class="tier-item" id="tierSuperDream">
+                            <div class="tier-meta">
+                                <span class="tier-title"><i class="fa-solid fa-gem text-superdream"></i> Super Dream <span class="tier-salary">(CTC 10 - 20 LPA)</span></span>
+                                <span class="tier-status badge" id="statusSuperDream">Ineligible</span>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar bg-superdream" style="width: 0%;" id="progressSuperDream"></div>
+                            </div>
+                            <p class="tier-req-desc" id="descSuperDream">Requires CGPA &ge; 8.00, 0 Active Backlogs</p>
+                        </div>
+
+                        <!-- Dream -->
+                        <div class="tier-item" id="tierDream">
+                            <div class="tier-meta">
+                                <span class="tier-title"><i class="fa-solid fa-star text-dream"></i> Dream Offers <span class="tier-salary">(CTC 6 - 10 LPA)</span></span>
+                                <span class="tier-status badge" id="statusDream">Ineligible</span>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar bg-dream" style="width: 0%;" id="progressDream"></div>
+                            </div>
+                            <p class="tier-req-desc" id="descDream">Requires CGPA &ge; 7.00, 0 Active Backlogs</p>
+                        </div>
+
+                        <!-- Regular -->
+                        <div class="tier-item" id="tierRegular">
+                            <div class="tier-meta">
+                                <span class="tier-title"><i class="fa-solid fa-briefcase text-regular"></i> Regular Offers <span class="tier-salary">(CTC < 6 LPA)</span></span>
+                                <span class="tier-status badge" id="statusRegular">Ineligible</span>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar bg-regular" style="width: 0%;" id="progressRegular"></div>
+                            </div>
+                            <p class="tier-req-desc" id="descRegular">Requires CGPA &ge; 6.00, &le; 2 Active Backlogs</p>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Custom Company Eligibility Simulator -->
+                <div class="glass-card simulator-card">
+                    <button type="button" class="accordion-header" id="simAccordionBtn" onclick="toggleAccordion('customCompanySimulator')">
+                        <h2><i class="fa-solid fa-sliders"></i> Custom Company Simulator</h2>
+                        <i class="fa-solid fa-chevron-down toggle-arrow" id="arrowCustomCompanySimulator"></i>
+                    </button>
+                    <div id="customCompanySimulator" class="accordion-content hidden">
+                        <p class="card-desc">Enter custom requirements of a company not listed below to check your eligibility status.</p>
+                        <div class="input-grid-3">
+                            <div class="input-group">
+                                <label for="simCTC">Company CTC (LPA)</label>
+                                <input type="number" id="simCTC" min="1" step="0.5" placeholder="e.g., 14.5">
+                            </div>
+                            <div class="input-group">
+                                <label for="simCGPA">Min CGPA Required</label>
+                                <input type="number" id="simCGPA" min="0" max="10" step="0.01" placeholder="e.g., 8.25">
+                            </div>
+                            <div class="input-group">
+                                <label for="simBacklogs">Max Active Backlogs</label>
+                                <input type="number" id="simBacklogs" min="0" placeholder="e.g., 0">
+                            </div>
+                        </div>
+                        <div class="input-grid-2">
+                            <div class="input-group">
+                                <label for="sim10th">Min 10th Class %</label>
+                                <input type="number" id="sim10th" min="0" max="100" placeholder="e.g., 75">
+                            </div>
+                            <div class="input-group">
+                                <label for="sim12th">Min 12th Class %</label>
+                                <input type="number" id="sim12th" min="0" max="100" placeholder="e.g., 75">
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-accent btn-full" id="btnSimulateCompany" onclick="simulateCustomCompany()">
+                            <i class="fa-solid fa-circle-play"></i> Simulate Eligibility
+                        </button>
+                        
+                        <div id="simResult" class="sim-result-box hidden">
+                            <!-- Injected by script -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recruiter Database and Live Search -->
+                <div class="glass-card recruiters-card">
+                    <div class="search-filter-header">
+                        <h2><i class="fa-solid fa-building-user"></i> Standard VIT Recruiters</h2>
+                        <span class="badge" id="recruitersCount">12 Companies</span>
+                    </div>
+                    
+                    <!-- Search and Filter Bar -->
+                    <div class="search-bar-row">
+                        <div class="search-input-wrapper">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="companySearch" placeholder="Search Microsoft, TCS, Amazon..." oninput="filterCompanies()">
+                        </div>
+                        <select id="eligibilityFilter" onchange="filterCompanies()">
+                            <option value="all">Show All</option>
+                            <option value="eligible">Eligible Only</option>
+                            <option value="ineligible">Ineligible Only</option>
+                        </select>
+                    </div>
+
+                    <!-- Companies Grid -->
+                    <div class="companies-grid" id="companiesGrid">
+                        <!-- Dynamic Company Cards Injected here -->
+                    </div>
+                </div>
+
+            </section>
+        </main>
+
+        <!-- Footer containing Developer details and mandatory action links -->
+        <footer class="app-footer">
+            <div class="footer-left">
+                <p>&copy; 2026 V-Eligible. Designed for VIT Vellore Students.</p>
+                <p class="dev-tag">Developed by: <strong class="name-highlight">Srilaya M</strong> (<a href="mailto:srilaya18@gmail.com" class="link-glow">srilaya18@gmail.com</a>)</p>
+            </div>
+            
+            <div class="footer-right">
+                <!-- Mandatory Button labelled exactly "Built for Digital Heroes" -->
+                <a href="https://digitalheroesco.com" target="_blank" rel="noopener noreferrer" class="btn btn-hero" id="builtForHeroBtn">
+                    <span class="glow-layer"></span>
+                    <i class="fa-solid fa-rocket"></i> Built for Digital Heroes
+                </a>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Script File -->
+    <script src="script.js"></script>
+</body>
+</html>
