@@ -1,0 +1,21 @@
+{
+  "name": "cgpa_calculator",
+  "version": "1.0.0",
+  "description": "VIT Student CGPA & Placement Eligibility Calculator",
+  "main": "index.html",
+  "scripts": {
+    "start": "http-server -p 3000",
+    "dev": "http-server -p 3000"
+  },
+  "dependencies": {
+    "http-server": "^14.1.1"
+  },
+  "keywords": [
+    "vit",
+    "cgpa",
+    "placement",
+    "calculator"
+  ],
+  "author": "Srilaya M",
+  "license": "MIT"
+}
